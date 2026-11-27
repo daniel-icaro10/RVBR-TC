@@ -3,18 +3,293 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RVBR</title>
+  <title>RVBR · Dinheiro no PIX usando o limite do cartão</title>
+  <meta name="description" content="Transforme o limite do seu cartão de crédito em dinheiro no PIX. Parcele em até 18x, sem consulta ao SPC/Serasa, com a taxa clara antes de fechar.">
+  <meta property="og:title" content="RVBR · Seu limite do cartão vira dinheiro no PIX">
+  <meta property="og:description" content="Parcele em até 18x e receba via PIX. Simule em segundos.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F5F4F0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=1">
+  <link rel="stylesheet" href="assets/landing.css?v=1">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Cpath d='M9 22V10h6.2c2.6 0 4.2 1.4 4.2 3.6 0 1.7-1 2.9-2.6 3.3L20 22h-3l-2.8-4.8H11.6V22H9zm2.6-7h3.4c1.2 0 1.8-.5 1.8-1.4s-.6-1.4-1.8-1.4h-3.4V15z' fill='%23F5F4F0'/%3E%3C/svg%3E">
 </head>
 <body>
-  <div id="app"></div>
-  <div id="toasts" aria-live="polite"></div>
-  <div id="modal-root"></div>
-  <div id="print-root"></div>
-  <script src="assets/app.js?v=1"></script>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo">RVBR<span>.</span></a>
+    <nav class="links" id="links">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#taxas">Taxas</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="admin/" class="btn ghost hide-sm">Área do operador</a>
+      <a href="#simulador" class="btn dark">Simular agora</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>Crédito no cartão · PIX no mesmo dia</p>
+        <h1>Seu limite do cartão vira <em>dinheiro no PIX.</em></h1>
+        <p class="lead">Precisa de dinheiro agora? Use o limite disponível do seu cartão de crédito, parcele em até 18x e receba o valor direto na sua conta. Sem consulta ao SPC ou Serasa.</p>
+        <ul class="hero-points">
+          <li><b>Até 18x</b><span>nas principais bandeiras</span></li>
+          <li><b>Sem consulta</b><span>ao SPC/Serasa</span></li>
+          <li><b>Taxa clara</b><span>antes de você fechar</span></li>
+        </ul>
+      </div>
+
+      <div class="sim" id="simulador">
+        <div class="sim-head">
+          <span>Simulador</span>
+          <span class="faint">valores em tempo real</span>
+        </div>
+        <div class="sim-body">
+          <label class="sim-label" for="s-valor">Quanto você quer receber?</label>
+          <div class="money-in">
+            <span>R$</span>
+            <input id="s-valor" inputmode="numeric" value="2.000,00" autocomplete="off" aria-label="Valor que deseja receber">
+          </div>
+          <input type="range" id="s-range" min="300" max="30000" step="50" value="2000" aria-label="Ajustar valor">
+          <div class="range-legend"><span>R$ 300</span><span>R$ 30.000</span></div>
+
+          <div class="sim-row">
+            <label class="sim-label" for="s-parc">Parcelas</label>
+            <b class="mono" id="s-parc-out">10x</b>
+          </div>
+          <input type="range" id="s-parc" min="1" max="18" step="1" value="10" aria-label="Número de parcelas">
+          <div class="range-legend"><span>1x</span><span>18x</span></div>
+
+          <div class="sim-label" style="margin-top:18px">Bandeira do cartão</div>
+          <div class="brands-pick" id="s-band">
+            <button data-b="visa" class="on">Visa</button>
+            <button data-b="mastercard">Master</button>
+            <button data-b="elo">Elo</button>
+            <button data-b="amex">Amex</button>
+            <button data-b="hipercard">Hiper</button>
+          </div>
+        </div>
+        <div class="sim-result">
+          <div class="res-main">
+            <span class="faint">No cartão, você paga</span>
+            <div class="res-big mono"><span id="r-n">10</span>x de <b id="r-parc">R$ 257,08</b></div>
+          </div>
+          <dl class="res-list">
+            <div><dt>Você recebe no PIX</dt><dd class="mono" id="r-liq">R$ 2.000,00</dd></div>
+            <div><dt>Total no cartão</dt><dd class="mono" id="r-tot">R$ 2.570,69</dd></div>
+          </dl>
+          <a class="btn accent big" id="r-cta" href="#" target="_blank" rel="noopener">Quero esse valor <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p class="fine">Simulação ilustrativa. O valor final é confirmado no atendimento, conforme bandeira e parcelamento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANDEIRAS -->
+  <section class="brands-strip">
+    <div class="wrap strip-in">
+      <span class="faint">Aceitamos</span>
+      <ul>
+        <li>Visa</li><li>Mastercard</li><li>Elo</li><li>American Express</li><li>Hipercard</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="section" id="como-funciona">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Como funciona</p>
+        <h2>Três passos entre o seu limite e o dinheiro na conta.</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-n mono">01</span>
+          <h3>Simule</h3>
+          <p>Escolha quanto quer receber e em quantas vezes quer pagar. Você vê a parcela e o total antes de qualquer compromisso.</p>
+        </li>
+        <li>
+          <span class="step-n mono">02</span>
+          <h3>Passe o cartão</h3>
+          <p>Nosso atendimento confirma os dados e faz a cobrança no seu cartão de crédito, parcelada como você escolheu.</p>
+        </li>
+        <li>
+          <span class="step-n mono">03</span>
+          <h3>Receba no PIX</h3>
+          <p>Com a cobrança autorizada, o valor cai na sua chave PIX. As parcelas vêm na fatura do cartão, como uma compra comum.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- DARK BAND / USOS -->
+  <section class="band">
+    <div class="wrap band-in">
+      <div>
+        <p class="eyebrow light">Para quando o dinheiro não pode esperar</p>
+        <h2>O limite parado no cartão pode resolver o que está apertando hoje.</h2>
+        <a href="#simulador" class="btn light">Fazer uma simulação</a>
+      </div>
+      <ul class="uses">
+        <li><b>Contas atrasadas</b><span>Quite boletos e evite juros e multa.</span></li>
+        <li><b>Emergências</b><span>Saúde, conserto do carro, imprevistos.</span></li>
+        <li><b>Capital de giro</b><span>Estoque e fornecedores do seu negócio.</span></li>
+        <li><b>Trocar dívida cara</b><span>Saia do rotativo e do cheque especial.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- VANTAGENS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Por que a RVBR</p>
+        <h2>Simples de entender, rápido de receber.</h2>
+      </div>
+      <div class="features">
+        <div class="feat">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <h3>PIX no mesmo dia</h3>
+          <p>Autorizou no cartão, o dinheiro é enviado para a sua chave PIX.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M4 10h16"/></svg>
+          <h3>Sem consulta ao SPC/Serasa</h3>
+          <p>O que vale é o limite disponível no seu cartão, não o seu score.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>
+          <h3>Taxa na mesa</h3>
+          <p>Você sabe a parcela, o total e quanto recebe antes de fechar.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24"><path d="M7 4h10v16H7z"/><path d="M11 17h2"/></svg>
+          <h3>Tudo pelo celular</h3>
+          <p>Atendimento por WhatsApp, sem ir a agência e sem papelada.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          <h3>Operação segura</h3>
+          <p>Cobrança feita em maquininha oficial. Não guardamos os dados completos do cartão.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/></svg>
+          <h3>Gente de verdade</h3>
+          <p>Uma pessoa acompanha sua operação do início ao PIX na conta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAXAS -->
+  <section class="section alt" id="taxas">
+    <div class="wrap taxas-in">
+      <div class="sec-head left">
+        <p class="eyebrow">Taxas</p>
+        <h2>Exemplo para receber R$ 1.000.</h2>
+        <p class="muted">Sem letra miúda: a tabela mostra quanto fica cada parcela no cartão para você receber R$ 1.000 no PIX. Valores para Visa e Mastercard.</p>
+        <a href="#simulador" class="btn">Simular outro valor</a>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead><tr><th>Parcelas</th><th>Valor da parcela</th><th>Total no cartão</th><th>Você recebe</th></tr></thead>
+          <tbody id="tabela"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="duvidas">
+    <div class="wrap faq-in">
+      <div class="sec-head left">
+        <p class="eyebrow">Dúvidas</p>
+        <h2>Perguntas frequentes.</h2>
+        <p class="muted">Não achou sua resposta? Fale com a gente pelo WhatsApp.</p>
+        <a class="btn" data-wa="Olá! Tenho uma dúvida sobre o crédito no cartão." href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Como funciona o empréstimo no cartão?</summary>
+          <p>Você usa o limite disponível do seu cartão de crédito. Fazemos uma cobrança parcelada no cartão e enviamos o valor combinado para a sua chave PIX. As parcelas aparecem na fatura como uma compra comum.</p>
+        </details>
+        <details>
+          <summary>Preciso ter o nome limpo?</summary>
+          <p>Não. Não fazemos consulta ao SPC ou Serasa. O que importa é ter limite disponível no cartão de crédito para o valor da operação.</p>
+        </details>
+        <details>
+          <summary>Em quanto tempo recebo o dinheiro?</summary>
+          <p>Depois que a cobrança é autorizada pelo banco do cartão, o PIX é enviado no mesmo dia, normalmente em poucos minutos.</p>
+        </details>
+        <details>
+          <summary>Posso usar o cartão de outra pessoa?</summary>
+          <p>Somente com a presença e autorização do titular do cartão. Por segurança, o PIX é feito para uma conta em nome do cliente da operação.</p>
+        </details>
+        <details>
+          <summary>Qual o valor mínimo e máximo?</summary>
+          <p>Você pode receber a partir de R$ 300. O máximo depende do limite disponível no seu cartão; operações acima de R$ 30.000 são avaliadas pelo atendimento.</p>
+        </details>
+        <details>
+          <summary>Quais documentos preciso?</summary>
+          <p>Documento com foto e CPF, o cartão de crédito em mãos e uma chave PIX em seu nome.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final">
+    <div class="wrap final-in">
+      <h2>Faça sua simulação em 30 segundos.</h2>
+      <p>Sem compromisso. Você só fecha se a parcela couber no seu bolso.</p>
+      <div class="final-actions">
+        <a href="#simulador" class="btn light big">Simular agora</a>
+        <a class="btn outline-light big" data-wa="Olá! Quero fazer uma simulação de crédito no cartão." href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a href="#top" class="logo">RVBR<span>.</span></a>
+      <p class="faint" id="f-empresa"></p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <b>Produto</b>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#taxas">Taxas</a>
+      </div>
+      <div>
+        <b>Atendimento</b>
+        <a data-wa="Olá!" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="admin/">Área do operador</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-legal">
+    <p>A RVBR intermedeia operações de crédito via cartão de crédito. As parcelas são cobradas na fatura do cartão conforme as condições do emissor. Simulações são ilustrativas e o valor final é confirmado antes da contratação. Use o crédito com responsabilidade.</p>
+    <p>© <span id="f-ano"></span> RVBR. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Olá! Quero saber mais sobre o crédito no cartão." href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>
+</a>
+
+<script src="assets/landing.js?v=1"></script>
 </body>
 </html>

@@ -142,8 +142,8 @@ const DEFAULT_CONFIG = {
   cnpj: '41.286.903/0001-52',
   telefone: '(11) 3042-7781',
   endereco: 'Av. Paulista, 1842 — Sala 1207, São Paulo/SP',
-  operador: 'Rafael Vasconcelos',
-  emailOperador: 'rafael@rvbr.com.br',
+  operador: 'Admin',
+  emailOperador: 'admin@rvbr.com.br',
   minimo: 100,
   maximo: 30000,
 };
@@ -261,7 +261,10 @@ function calcular({ modo, valor, n, bandeira: band }, rates) {
    Estado
    ========================================================= */
 let db = load() || seed();
-if (!load()) save();
+// migração: perfil antigo de demonstração passa a ser "Admin"
+if (db.config.operador === 'Rafael Vasconcelos') db.config.operador = DEFAULT_CONFIG.operador;
+if (db.config.emailOperador === 'rafael@rvbr.com.br') db.config.emailOperador = DEFAULT_CONFIG.emailOperador;
+save();
 let session = (() => { try { return JSON.parse(localStorage.getItem(SKEY)); } catch { return null; } })();
 
 const cliente = id => db.clientes.find(c => c.id === id);
@@ -461,7 +464,7 @@ function loginView() {
         <button class="btn primary" style="width:100%;height:40px" type="submit">Entrar</button>
         <p class="faint" style="font-size:12px;margin-top:18px">Ambiente de demonstração — qualquer senha é aceita.</p>
       </form>
-      <div class="login-foot">© ${new Date().getFullYear()} ${esc(db.config.empresa)}</div>
+      <div class="login-foot" style="display:flex;justify-content:space-between;gap:12px"><span>© ${new Date().getFullYear()} ${esc(db.config.empresa)}</span><a href="../" style="text-decoration:underline;text-underline-offset:3px">Voltar ao site</a></div>
     </div>
     <div class="login-right">
       <div class="faint" style="font-size:12.5px">Painel do operador</div>

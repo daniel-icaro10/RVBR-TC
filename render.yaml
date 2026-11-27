@@ -18,6 +18,12 @@ services:
       - path: /index.html
         name: Cache-Control
         value: no-cache
+      - path: /admin/*
+        name: Cache-Control
+        value: no-cache
+      - path: /admin/*
+        name: X-Robots-Tag
+        value: noindex
       - path: /assets/*
         name: Cache-Control
         value: public, max-age=86400
