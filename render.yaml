@@ -18,10 +18,7 @@ services:
       - path: /index.html
         name: Cache-Control
         value: no-cache
-      - path: /admin/*
-        name: Cache-Control
-        value: no-cache
-      - path: /admin/*
+      - path: /*
         name: X-Robots-Tag
         value: noindex
       - path: /assets/*

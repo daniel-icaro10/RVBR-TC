@@ -117,6 +117,9 @@ const I = {
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  arrowUp: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+  arrowDown: '<path d="M12 5v14M19 12l-7 7-7-7"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   chevL: '<path d="m15 6-6 6 6 6"/>',
   chevR: '<path d="m9 6 6 6-6 6"/>',
 };
@@ -273,9 +276,9 @@ const valida = o => o.status !== 'cancelada' && o.status !== 'estornada';
 
 function applyTheme(t) {
   const root = document.documentElement;
-  if (t === 'light' || t === 'dark') root.dataset.theme = t; else delete root.dataset.theme;
+  root.dataset.theme = (t === 'dark' || t === 'system') ? t : 'light';
 }
-let theme = (() => { try { return localStorage.getItem(TKEY) || 'system'; } catch { return 'system'; } })();
+let theme = (() => { try { return localStorage.getItem(TKEY) || 'light'; } catch { return 'light'; } })();
 applyTheme(theme);
 
 /* =========================================================
@@ -381,7 +384,7 @@ function shell(active, view) {
   const crumbs = (view.crumbs || []).map((c, i, a) => i === a.length - 1 ? `<b>${esc(c[0])}</b>` : `<a href="#/${c[1]}">${esc(c[0])}</a><span>/</span>`).join('');
   return `<div class="shell">
     <aside class="side">
-      <div class="brand"><span class="brand-mark">RVBR<span>.</span></span><span class="brand-sub">crédito no cartão</span></div>
+      <div class="brand"><span class="brand-icon">R</span><span class="brand-mark">RVBR</span></div>
       <nav class="nav">
         <div>
           <div class="nav-group-label">Operação</div>
@@ -401,18 +404,19 @@ function shell(active, view) {
       </nav>
       <div class="side-foot">
         <div class="avatar">${esc(initials(db.config.operador))}</div>
-        <div class="who"><b>${esc(firstLast(db.config.operador))}</b><small>Operador</small></div>
+        <div class="who"><b>${esc(firstLast(db.config.operador))}</b><small>Administrador</small></div>
         <button class="btn ghost sm icon" id="logout" title="Sair">${icon('logout')}</button>
       </div>
     </aside>
     <div class="main">
       <header class="topbar">
         <button class="btn ghost icon menu-btn" id="menu" aria-label="Menu">${icon('menu')}</button>
-        <div class="crumbs">${crumbs}</div>
+        <div class="crumbs"><a href="#/" aria-label="Início">${icon('home', 'home')}</a><span>/</span>${crumbs}</div>
         <div class="spacer"></div>
         <form class="search hide-sm" id="gsearch" style="width:260px">${icon('search')}<input class="input" name="q" placeholder="Buscar cliente, CPF ou código" autocomplete="off"></form>
         <button class="btn ghost icon" id="theme" title="Alternar tema">${icon(isDark() ? 'sun' : 'moon')}</button>
         ${active !== 'nova' ? `<a class="btn primary" href="#/nova">${icon('plus')}<span class="hide-sm">Nova operação</span></a>` : ''}
+        <div class="top-user"><div class="avatar">${esc(initials(db.config.operador))}</div><div><b>${esc(firstLast(db.config.operador))}</b><small>Administrador</small></div></div>
       </header>
       <main class="page">${view.html}</main>
     </div>
@@ -450,33 +454,20 @@ document.addEventListener('keydown', e => {
    Login
    ========================================================= */
 function loginView() {
-  const pagas = db.operacoes.filter(o => o.status === 'paga');
-  const vol = pagas.reduce((a, o) => a + o.liquido, 0);
-  return `<div class="login">
-    <div class="login-left">
-      <div class="brand" style="padding:0"><span class="brand-mark">RVBR<span>.</span></span></div>
-      <form class="login-form" id="login-form" novalidate>
-        <h1>Entrar</h1>
-        <p>Acesse o painel de operações.</p>
-        <div class="field"><label for="l-email">E-mail</label><input class="input" id="l-email" type="email" value="${esc(db.config.emailOperador)}" autocomplete="username"></div>
-        <div class="field"><label for="l-pass">Senha</label><input class="input" id="l-pass" type="password" placeholder="••••••••" autocomplete="current-password"><span class="err">Informe a senha.</span></div>
-        <label class="check" style="margin:4px 0 22px"><input type="checkbox" checked> Manter conectado neste computador</label>
-        <button class="btn primary" style="width:100%;height:40px" type="submit">Entrar</button>
-        <p class="faint" style="font-size:12px;margin-top:18px">Ambiente de demonstração — qualquer senha é aceita.</p>
-      </form>
-      <div class="login-foot" style="display:flex;justify-content:space-between;gap:12px"><span>© ${new Date().getFullYear()} ${esc(db.config.empresa)}</span><a href="../" style="text-decoration:underline;text-underline-offset:3px">Voltar ao site</a></div>
-    </div>
-    <div class="login-right">
-      <div class="faint" style="font-size:12.5px">Painel do operador</div>
-      <div>
-        <div class="quote">Crédito no cartão, liquidado no PIX.<br><em>Simule, autorize e acompanhe cada operação em um só lugar.</em></div>
-        <div class="login-stats">
-          <div><b>${compact(vol)}</b><small>repassados a clientes</small></div>
-          <div><b>${nf0.format(pagas.length)}</b><small>operações liquidadas</small></div>
-          <div><b>${db.clientes.length}</b><small>clientes ativos</small></div>
-        </div>
-      </div>
-    </div>
+  return `<div class="auth">
+    <div class="auth-bg" aria-hidden="true"><span class="r1"></span><span class="r2"></span><span class="r3"></span><span class="r4"></span></div>
+    <form class="auth-card" id="login-form" novalidate>
+      <div class="auth-logo"><span class="brand-icon">R</span><span>RVBR</span></div>
+      <div class="auth-icon">${icon('lock')}</div>
+      <h1>Entrar</h1>
+      <p>Acesse o painel administrativo.</p>
+      <div class="field"><label for="l-email">E-mail</label><input class="input" id="l-email" type="email" value="${esc(db.config.emailOperador)}" autocomplete="username"></div>
+      <div class="field"><label for="l-pass">Senha</label><input class="input" id="l-pass" type="password" placeholder="••••••••" autocomplete="current-password"><span class="err">Informe a senha.</span></div>
+      <label class="check"><input type="checkbox" checked> Manter conectado neste computador</label>
+      <button class="btn primary" type="submit">Entrar</button>
+      <p class="auth-note">Ambiente de demonstração — qualquer senha é aceita.</p>
+    </form>
+    <div class="auth-foot">© ${new Date().getFullYear()} ${esc(db.config.empresa)}</div>
   </div>`;
 }
 function mountLogin() {
@@ -517,6 +508,20 @@ function delta(cur, prev) {
   return `<span class="delta ${cls}">${d > 0 ? '+' : ''}${nf1.format(d * 100)}%</span>`;
 }
 
+function kpiCard(label, valueHtml, cur, prev, foot, grad) {
+  const d = prev ? (cur - prev) / prev : 0;
+  const up = d >= 0;
+  const w = Math.round((cur / Math.max(cur, prev, 1)) * 100);
+  return `<div class="kpi">
+    <div class="k-label">${label}<span class="k-pct ${up ? 'up' : 'down'}">${prev ? (up ? '+' : '') + nf1.format(d * 100) + '%' : '—'}</span></div>
+    <div class="k-row">
+      <div class="k-value">${icon(up ? 'arrowUp' : 'arrowDown', 'k-arrow ' + (up ? 'up' : 'down'))}<span>${valueHtml}</span></div>
+    </div>
+    <div class="k-bar"><span class="${grad}" style="width:${w}%"></span></div>
+    <div class="k-foot">${foot}</div>
+  </div>`;
+}
+
 function viewDashboard() {
   const cur = periodStats(dashPeriod), prev = periodStats(dashPeriod, 1);
   const ticket = cur.count ? cur.volume / cur.count : 0;
@@ -545,10 +550,10 @@ function viewDashboard() {
   </div>
 
   <div class="kpis">
-    <div class="kpi"><div class="k-label">Volume no cartão ${delta(cur.volume, prev.volume)}</div><div class="k-value">${brlHtml(cur.volume)}</div><div class="k-foot">vs. ${compact(prev.volume)} no período anterior</div></div>
-    <div class="kpi"><div class="k-label">Repassado via PIX ${delta(cur.repasse, prev.repasse)}</div><div class="k-value">${brlHtml(cur.repasse)}</div><div class="k-foot">valor líquido aos clientes</div></div>
-    <div class="kpi"><div class="k-label">Receita líquida ${delta(cur.margem, prev.margem)}</div><div class="k-value">${brlHtml(cur.margem)}</div><div class="k-foot">margem de ${cur.volume ? pct(cur.margem / cur.volume) : '0%'} sobre o volume</div></div>
-    <div class="kpi"><div class="k-label">Operações ${delta(cur.count, prev.count)}</div><div class="k-value">${nf0.format(cur.count)}</div><div class="k-foot">ticket médio ${brl(ticket)}</div></div>
+    ${kpiCard('Volume no cartão', brlHtml(cur.volume), cur.volume, prev.volume, `vs. ${compact(prev.volume)} no período anterior`, 'g1')}
+    ${kpiCard('Repassado via PIX', brlHtml(cur.repasse), cur.repasse, prev.repasse, 'valor líquido aos clientes', 'g2')}
+    ${kpiCard('Receita líquida', brlHtml(cur.margem), cur.margem, prev.margem, `margem de ${cur.volume ? pct(cur.margem / cur.volume) : '0%'} sobre o volume`, 'g3')}
+    ${kpiCard('Operações', nf0.format(cur.count), cur.count, prev.count, `ticket médio ${brl(ticket)}`, 'g4')}
   </div>
 
   <div class="dash-grid">
@@ -565,7 +570,7 @@ function viewDashboard() {
           ${porB.length ? porB.map(b => `<div class="hbar-row"><div class="hb-top"><span>${b.nome}</span><span class="num">${compact(b.v)} · ${pct(b.v / (cur.volume || 1))}</span></div><div class="hbar-track"><div class="hbar-fill" style="width:${(b.v / maxB) * 100}%"></div></div></div>`).join('') : '<div class="faint">Sem dados no período.</div>'}
         </div>
         <p class="section-title" style="margin-top:26px">Operações por parcelamento</p>
-        <div class="hbars">
+        <div class="hbars alt">
           ${faixas.map(f => `<div class="hbar-row"><div class="hb-top"><span>${f.l}</span><span class="num">${f.c}</span></div><div class="hbar-track"><div class="hbar-fill" style="width:${(f.c / maxF) * 100}%"></div></div></div>`).join('')}
         </div>
       </div>
@@ -626,7 +631,7 @@ function niceMax(m) {
   return s * 4;
 }
 function drawBars(el, data) {
-  const W = Math.max(240, el.clientWidth - 40), H = Math.max(240, el.clientHeight - 28);
+  const W = Math.max(240, el.clientWidth - 40), H = Math.max(240, el.clientHeight - 40);
   const padL = 58, padB = 24, padT = 8;
   const iw = W - padL, ih = H - padB - padT;
   const max = niceMax(Math.max(...data.map(d => d.v)));
@@ -662,7 +667,7 @@ function drawBars(el, data) {
       const scale = svg.clientWidth / W;
       const cx = (padL + step * i + step / 2) * scale + 20;
       tip.style.left = Math.min(Math.max(cx, 70), el.clientWidth - 70) + 'px';
-      tip.style.top = (Math.min(y(d.v), padT + ih - 4) * scale + 16) + 'px';
+      tip.style.top = (Math.min(y(d.v), padT + ih - 4) * scale + 20) + 'px';
       tip.classList.add('show');
     });
   });

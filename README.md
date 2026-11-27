@@ -8,27 +8,16 @@ Aplicação estática (HTML, CSS e JavaScript puro), sem etapa de build. Os dado
 
 ```
 public/
-  index.html          # landing page (/)
-  admin/index.html    # sistema admin (/admin)
+  index.html
   assets/
-    landing.css       # estilos da landing
-    landing.js        # simulador e links de WhatsApp da landing
-    style.css         # estilos do admin
-    app.js            # lógica do admin
-render.yaml           # configuração do Render (Static Site)
+    style.css
+    app.js
+render.yaml   # configuração do Render (Static Site)
 ```
 
 ## Rodar localmente
 
-- Landing: abra `public/index.html` no navegador.
-- Admin: abra `public/admin/index.html` (e-mail `admin@rvbr.com.br`, qualquer senha).
-
-## Ajustes da landing
-
-No topo de `public/assets/landing.js`:
-- `WHATSAPP`: número que recebe os contatos (DDI + DDD + número, só dígitos).
-- `EMPRESA`: razão social e CNPJ exibidos no rodapé.
-- `TAXAS` / `AJUSTE`: tabela usada no simulador (mantenha igual à do admin).
+Abra `public/index.html` no navegador. Login: `admin@rvbr.com.br` (ambiente de demonstração, qualquer senha).
 
 ## Deploy no Render
 
