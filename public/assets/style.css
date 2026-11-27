@@ -527,3 +527,10 @@ tr.sel .radio-dot::after { content: ""; position: absolute; inset: 2px; border-r
   .kpis { grid-template-columns: minmax(0, 1fr); }
   .auth-card { padding: 32px 22px 26px; }
 }
+@media (max-width: 900px) {
+  .topbar .btn.primary { width: 38px; padding: 0; }
+}
+@media (max-width: 900px) {
+  .steps .step { flex: 0 0 auto; padding: 14px 12px; }
+  .steps .step.on { flex: 1 1 auto; }
+}

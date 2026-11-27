@@ -948,7 +948,7 @@ function printReceipt(o) {
   const c = cliente(o.clienteId) || {};
   const cfg = db.config;
   $('#print-root').innerHTML = `<div class="receipt">
-    <div class="r-head"><div><h1>RVBR.</h1><div style="font-size:11px">${esc(cfg.empresa)}<br>CNPJ ${esc(cfg.cnpj)}</div></div>
+    <div class="r-head"><div><h1>RVBR</h1><div style="font-size:11px">${esc(cfg.empresa)}<br>CNPJ ${esc(cfg.cnpj)}</div></div>
     <div style="text-align:right;font-size:11px"><b style="font-size:14px;font-family:var(--mono)">${o.id}</b><br>${fDateTime(o.criadaEm)}<br>${STATUS[o.status].label}</div></div>
     <h2>Cliente</h2>
     <table><tr><td>Nome</td><td>${esc(c.nome)}</td></tr><tr><td>CPF</td><td>${esc(c.cpf)}</td></tr><tr><td>Telefone</td><td>${esc(c.telefone)}</td></tr></table>
