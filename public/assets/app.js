@@ -384,7 +384,7 @@ function shell(active, view) {
   const crumbs = (view.crumbs || []).map((c, i, a) => i === a.length - 1 ? `<b>${esc(c[0])}</b>` : `<a href="#/${c[1]}">${esc(c[0])}</a><span>/</span>`).join('');
   return `<div class="shell">
     <aside class="side">
-      <div class="brand"><span class="brand-icon">R</span><span class="brand-mark">RVBR</span></div>
+      <div class="brand"><span class="brand-mark">RVBR</span></div>
       <nav class="nav">
         <div>
           <div class="nav-group-label">Operação</div>
@@ -457,7 +457,7 @@ function loginView() {
   return `<div class="auth">
     <div class="auth-bg" aria-hidden="true"><span class="r1"></span><span class="r2"></span><span class="r3"></span><span class="r4"></span></div>
     <form class="auth-card" id="login-form" novalidate>
-      <div class="auth-logo"><span class="brand-icon">R</span><span>RVBR</span></div>
+      <div class="auth-logo"><span>RVBR</span></div>
       <div class="auth-icon">${icon('lock')}</div>
       <h1>Entrar</h1>
       <p>Acesse o painel administrativo.</p>
